@@ -3,511 +3,376 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Договор с самозанятым · безопасные формулировки</title>
+    <title>Договор · безопасные формулировки</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
         }
         body {
-            background: #f0f3f8;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            background: #eef2f7;
             min-height: 100vh;
-            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
         }
         .card {
-            max-width: 1300px;
+            max-width: 960px;
             width: 100%;
             background: #ffffff;
-            border-radius: 40px;
-            box-shadow: 0 30px 60px -20px rgba(0, 20, 40, 0.2);
-            padding: 36px 40px;
-            transition: 0.2s;
+            border-radius: 24px;
+            box-shadow: 0 16px 32px -10px rgba(0, 20, 40, 0.18);
+            padding: 18px 22px 22px;
         }
         .card-header {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #e7edf5;
-            padding-bottom: 18px;
-            margin-bottom: 32px;
+            justify-content: space-between;
+            border-bottom: 1px solid #e5ecf5;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 6px;
         }
         .card-header h1 {
-            font-size: 26px;
+            font-size: 20px;
             font-weight: 600;
-            letter-spacing: -0.3px;
             color: #0b1a2b;
+            letter-spacing: -0.3px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
         }
-        .card-header h1 small {
-            font-weight: 400;
-            font-size: 16px;
-            color: #4d6a8c;
-            letter-spacing: 0.2px;
+        .card-header h1 span {
+            background: #eef4ff;
+            color: #1a5cff;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 2px 12px;
+            border-radius: 30px;
         }
         .badge {
-            background: #e7effa;
-            color: #1d4a7a;
-            padding: 6px 20px;
-            border-radius: 40px;
-            font-size: 14px;
+            font-size: 12px;
+            color: #2f5a8a;
+            background: #ecf3fc;
+            padding: 3px 14px;
+            border-radius: 30px;
             font-weight: 500;
         }
         .grid {
             display: grid;
-            grid-template-columns: 1fr 1.8fr;
-            gap: 24px 36px;
+            grid-template-columns: 1fr 1.7fr;
+            gap: 4px 18px;
         }
         .clause-label {
             font-weight: 600;
-            font-size: 19px;
-            color: #182b44;
-            padding-top: 6px;
-            border-right: 2px dashed #d5dfec;
-            padding-right: 24px;
+            font-size: 15px;
+            color: #162a41;
+            align-self: center;
+            padding: 3px 0;
+            border-right: 2px dashed #d7e1ed;
+            padding-right: 10px;
             text-align: right;
-            align-self: start;
-            line-height: 1.4;
-        }
-        .clause-label small {
-            display: block;
-            font-weight: 400;
-            font-size: 14px;
-            color: #5b738f;
-            margin-top: 4px;
+            line-height: 1.3;
         }
         .clause-content {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 0px;
         }
-        .select-block {
-            background: #f9fcff;
-            border-radius: 20px;
-            padding: 16px 20px;
-            border: 1px solid #e3ebf5;
-            transition: 0.1s ease;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .select-block .q {
-            font-size: 15px;
-            font-weight: 500;
-            color: #1c3552;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-        .select-block .q .num {
-            background: #e9f0f8;
-            padding: 0 12px;
-            border-radius: 20px;
-            font-size: 13px;
-            color: #2a4b72;
-        }
-        .select-block select {
-            padding: 10px 14px;
-            border-radius: 14px;
-            border: 1px solid #cbd8e9;
-            background: white;
-            font-size: 15px;
-            color: #0d2139;
+        .option-select {
             width: 100%;
+            padding: 4px 8px;
+            border-radius: 8px;
+            border: 1.5px solid #d7e2ef;
+            background: #fafcff;
+            font-size: 12.5px;
+            color: #142b44;
+            transition: 0.15s;
             cursor: pointer;
-            transition: 0.1s;
             outline: none;
+            font-weight: 450;
+            appearance: auto;
+            height: 30px;
         }
-        .select-block select:focus {
-            border-color: #2d6fb0;
-            box-shadow: 0 0 0 3px rgba(45, 111, 176, 0.15);
+        .option-select:focus {
+            border-color: #3f7bcb;
+            box-shadow: 0 0 0 3px rgba(46, 106, 219, 0.10);
         }
-        .select-block select.correct {
-            border-color: #1c8b5a;
-            background: #e6f5ed;
+        .option-select.correct {
+            border-color: #1b8c5a;
+            background: #e7f5ee;
         }
-        .select-block select.wrong {
-            border-color: #b13e3a;
-            background: #fdeeec;
+        .option-select.incorrect {
+            border-color: #c73b3b;
+            background: #fceeec;
         }
-        .select-block .hint-text {
-            font-size: 13px;
-            color: #4b688b;
-            padding-left: 4px;
-            margin-top: 2px;
+        .option-select:disabled {
             opacity: 0.9;
+            cursor: default;
         }
-        .select-block .hint-text strong {
-            color: #0b2b4b;
+        .actions {
+            margin-top: 16px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            align-items: center;
+            border-top: 1px solid #e5ecf5;
+            padding-top: 14px;
+            flex-wrap: wrap;
         }
         .btn-check {
-            background: #1a4f7a;
+            background: #0b2647;
             color: white;
             border: none;
-            padding: 14px 36px;
-            border-radius: 60px;
-            font-size: 17px;
+            padding: 6px 26px;
+            border-radius: 50px;
+            font-size: 14px;
             font-weight: 500;
             cursor: pointer;
             transition: 0.15s;
-            margin-top: 28px;
-            letter-spacing: 0.3px;
-            align-self: flex-start;
+            letter-spacing: 0.2px;
         }
         .btn-check:hover {
-            background: #0e3c60;
+            background: #12355f;
             transform: scale(1.01);
         }
-        .btn-check:disabled {
-            opacity: 0.5;
-            pointer-events: none;
-            filter: grayscale(0.3);
+        .btn-check:active {
+            transform: scale(0.97);
         }
-        .result-area {
-            margin-top: 24px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 16px 30px;
-            padding: 16px 20px;
-            background: #f2f7fe;
+        .btn-reset {
+            background: transparent;
+            border: 1.5px solid #c2d3e8;
+            padding: 5px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #1d3f66;
+            cursor: pointer;
+            transition: 0.12s;
+        }
+        .btn-reset:hover {
+            background: #e2ebf8;
+            border-color: #8badda;
+        }
+        .result-message {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: #1c4f78;
+            background: #e7f0fa;
+            padding: 4px 16px;
             border-radius: 30px;
-            border: 1px solid #dae5f2;
         }
-        .result-area .score {
-            font-weight: 600;
-            font-size: 18px;
-            color: #0f2a47;
+        .result-message.error {
+            background: #fde9e7;
+            color: #a3362e;
         }
-        .result-area .message {
-            font-size: 15px;
-            color: #1b3a5c;
+        .result-message.success {
+            background: #e1f3e9;
+            color: #0d6e47;
         }
-        .result-area .message .green {
-            color: #0f7a4b;
-            font-weight: 500;
-        }
-        .result-area .message .red {
-            color: #b13e3a;
-            font-weight: 500;
-        }
-        .footer-note {
-            margin-top: 28px;
-            border-top: 1px solid #e3ebf5;
-            padding-top: 18px;
-            display: flex;
-            justify-content: flex-end;
-            font-size: 14px;
-            color: #3b5c7c;
-        }
-        @media (max-width: 850px) {
-            .card { padding: 24px 18px; }
-            .grid { grid-template-columns: 1fr; gap: 8px; }
+        @media (max-width: 700px) {
+            .card { padding: 14px 16px; }
+            .grid { grid-template-columns: 1fr; gap: 2px; }
             .clause-label {
                 border-right: none;
-                border-bottom: 2px dashed #d5dfec;
+                border-bottom: 1px dashed #d7e1ed;
                 padding-right: 0;
-                padding-bottom: 6px;
+                padding-bottom: 3px;
                 text-align: left;
-                margin-top: 16px;
+                margin-top: 6px;
             }
             .clause-label:first-of-type { margin-top: 0; }
-            .card-header { flex-direction: column; align-items: flex-start; }
-            .btn-check { width: 100%; justify-content: center; }
+            .actions { flex-direction: column; align-items: stretch; }
+            .btn-check { width: 100%; }
+            .result-message { text-align: center; }
         }
         @media (max-width: 480px) {
-            .select-block { padding: 14px; }
-            .card-header h1 { font-size: 22px; }
+            .card-header h1 { font-size: 17px; }
+            .option-select { font-size: 12px; padding: 3px 6px; height: 28px; }
+            .clause-label { font-size: 14px; }
         }
     </style>
 </head>
 <body>
-    <div class="card" id="contractCard">
-        <div class="card-header">
-            <h1>
-                📄 Договор подряда
-                <small>выберите безопасные формулировки</small>
-            </h1>
-            <span class="badge">самозанятость · НПД</span>
+<div class="card" id="app">
+    <div class="card-header">
+        <h1>📄 Договор подряда <span>самозанятый</span></h1>
+        <div class="badge">выберите формулировку</div>
+    </div>
+
+    <div class="grid" id="contractGrid">
+        <!-- 1. Предмет договора -->
+        <div class="clause-label">Предмет договора</div>
+        <div class="clause-content">
+            <select class="option-select" data-question="0" id="q0">
+                <option value="">—</option>
+                <option value="0">Подрядчик обязуется выполнять работы по ремонту и обслуживанию компьютеров, принтеров и другой офисной техники Заказчика.</option>
+                <option value="1">Подрядчик обязуется выполнить работы по ремонту 5 принтеров, характеристики которых указаны в Приложении № 1 к настоящему Договору.</option>
+            </select>
         </div>
 
-        <div class="grid" id="clausesGrid">
-            <!-- ========== 1. Предмет договора ========= -->
-            <div class="clause-label">
-                Предмет договора
-                <small>объём работ</small>
-            </div>
-            <div class="clause-content">
-                <div class="select-block" data-id="q1">
-                    <div class="q">
-                        <span>Как сформулировать предмет?</span>
-                        <span class="num">1</span>
-                    </div>
-                    <select id="sel1">
-                        <option value="">— выберите —</option>
-                        <option value="A">Подрядчик обязуется выполнять работы по ремонту и обслуживанию компьютеров, принтеров и другой офисной техники Заказчика.</option>
-                        <option value="B">Подрядчик обязуется выполнить работы по ремонту 5 принтеров, характеристики которых указаны в Приложении № 1 к Договору.</option>
-                    </select>
-                    <div class="hint-text">Выберите один вариант</div>
-                </div>
-            </div>
-
-            <!-- ========== 2. Вознаграждение ========= -->
-            <div class="clause-label">
-                Вознаграждение
-                <small>размер оплаты</small>
-            </div>
-            <div class="clause-content">
-                <div class="select-block" data-id="q2">
-                    <div class="q">
-                        <span>Какая цена безопаснее?</span>
-                        <span class="num">2</span>
-                    </div>
-                    <select id="sel2">
-                        <option value="">— выберите —</option>
-                        <option value="A">Цена работ составляет 15 тыс. руб.</option>
-                        <option value="B">Цена работ — 50 тыс. руб. в месяц.</option>
-                    </select>
-                    <div class="hint-text">Выберите один вариант</div>
-                </div>
-            </div>
-
-            <!-- ========== 3. Оплата ========= -->
-            <div class="clause-label">
-                Оплата
-                <small>сроки платежей</small>
-            </div>
-            <div class="clause-content">
-                <div class="select-block" data-id="q3">
-                    <div class="q">
-                        <span>Как прописать оплату?</span>
-                        <span class="num">3</span>
-                    </div>
-                    <select id="sel3">
-                        <option value="">— выберите —</option>
-                        <option value="A">Заказчик перечисляет оплату ежемесячно не позднее 5-го и 25-го числа.</option>
-                        <option value="B">Заказчик перечисляет оплату в течение 5 календарных дней с момента подписания акта приёмки-сдачи.</option>
-                    </select>
-                    <div class="hint-text">Выберите один вариант</div>
-                </div>
-            </div>
-
-            <!-- ========== 4. Чек ========= -->
-            <div class="clause-label">
-                Чек
-                <small>фискальный документ</small>
-            </div>
-            <div class="clause-content">
-                <div class="select-block" data-id="q4">
-                    <div class="q">
-                        <span>Обязанность выдать чек</span>
-                        <span class="num">4</span>
-                    </div>
-                    <select id="sel4">
-                        <option value="">— выберите —</option>
-                        <option value="A">При безналичной оплате Подрядчик обязан выдать чек не позднее дня, следующего за днём получения вознаграждения.</option>
-                        <option value="B">Подрядчик обязан выдавать чек в сроки, установленные законодательством.</option>
-                    </select>
-                    <div class="hint-text">Выберите один вариант</div>
-                </div>
-            </div>
-
-            <!-- ========== 5. Режим работы / материалы ========= -->
-            <div class="clause-label">
-                Условия работы
-                <small>материалы и режим</small>
-            </div>
-            <div class="clause-content">
-                <div class="select-block" data-id="q5">
-                    <div class="q">
-                        <span>Что безопаснее включить в договор?</span>
-                        <span class="num">5</span>
-                    </div>
-                    <select id="sel5">
-                        <option value="">— выберите —</option>
-                        <option value="A">Подрядчик выполняет работы с 9:00 до 18:00. Заказчик обеспечивает запчастями.</option>
-                        <option value="B">Материалы предоставляет Подрядчик. Подрядчик самостоятельно определяет способы выполнения работ.</option>
-                    </select>
-                    <div class="hint-text">Выберите один вариант</div>
-                </div>
-            </div>
-
-            <!-- ========== 6. Долгосрочный характер ========= -->
-            <div class="clause-label">
-                Характер работ
-                <small>разово или постоянно</small>
-            </div>
-            <div class="clause-content">
-                <div class="select-block" data-id="q6">
-                    <div class="q">
-                        <span>Какой подход безопаснее?</span>
-                        <span class="num">6</span>
-                    </div>
-                    <select id="sel6">
-                        <option value="">— выберите —</option>
-                        <option value="A">Подрядчик выполняет разовую работу конкретного содержания. Если договор долгосрочный, то объём работ не должен быть одинаковым каждый месяц.</option>
-                        <option value="B">Подрядчик выполняет каждый месяц одинаковый объём работ по обслуживанию техники.</option>
-                    </select>
-                    <div class="hint-text">Выберите один вариант</div>
-                </div>
-            </div>
-
-            <!-- ========== 7. Акт ========= -->
-            <div class="clause-label">
-                Акт приёмки
-                <small>подтверждение выполнения</small>
-            </div>
-            <div class="clause-content">
-                <div class="select-block" data-id="q7">
-                    <div class="q">
-                        <span>Что важно прописать про акт?</span>
-                        <span class="num">7</span>
-                    </div>
-                    <select id="sel7">
-                        <option value="">— выберите —</option>
-                        <option value="A">Включить обязанность подписать акт, в котором перечислены конкретные услуги и работы.</option>
-                        <option value="B">Достаточно устного согласования, акт не обязателен.</option>
-                    </select>
-                    <div class="hint-text">Выберите один вариант</div>
-                </div>
-            </div>
-
-            <!-- ========== 8. НПД ========= -->
-            <div class="clause-label">
-                Налог (НПД)
-                <small>статус самозанятого</small>
-            </div>
-            <div class="clause-content">
-                <div class="select-block" data-id="q8">
-                    <div class="q">
-                        <span>Как защитить компанию?</span>
-                        <span class="num">8</span>
-                    </div>
-                    <select id="sel8">
-                        <option value="">— выберите —</option>
-                        <option value="A">Указать, что исполнитель платит НПД, и включить обязанность сообщить об утрате права на НПД.</option>
-                        <option value="B">Не упоминать налоги, это личное дело самозанятого.</option>
-                    </select>
-                    <div class="hint-text">Выберите один вариант</div>
-                </div>
-            </div>
+        <!-- 2. Вознаграждение -->
+        <div class="clause-label">Вознаграждение</div>
+        <div class="clause-content">
+            <select class="option-select" data-question="1" id="q1">
+                <option value="">—</option>
+                <option value="0">Цена работ составляет 15 тыс. руб.</option>
+                <option value="1">Цена работ — 50 тыс. руб. в месяц.</option>
+            </select>
         </div>
 
-        <!-- кнопка проверки -->
-        <button class="btn-check" id="checkBtn">Проверить все ответы</button>
-
-        <!-- область результата -->
-        <div class="result-area" id="resultArea">
-            <span class="score" id="scoreDisplay">0 / 8</span>
-            <span class="message" id="messageDisplay">Выберите варианты и нажмите «Проверить»</span>
+        <!-- 3. Оплата -->
+        <div class="clause-label">Оплата</div>
+        <div class="clause-content">
+            <select class="option-select" data-question="2" id="q2">
+                <option value="">—</option>
+                <option value="0">Заказчик перечисляет Подрядчику оплату по договору ежемесячно не позднее 5-го и 25-го числа месяца.</option>
+                <option value="1">Заказчик перечисляет Подрядчику оплату за выполненные работы в течение пяти календарных дней с момента подписания акта приемки-сдачи работ.</option>
+            </select>
         </div>
 
-        <div class="footer-note">
-            <span>Выберите формулировку для каждого пункта</span>
+        <!-- 4. Чек -->
+        <div class="clause-label">Чек</div>
+        <div class="clause-content">
+            <select class="option-select" data-question="3" id="q3">
+                <option value="">—</option>
+                <option value="0">При получении безналичной оплаты Подрядчик обязан выдать Заказчику чек не позднее дня, следующего за днем получения вознаграждения.</option>
+                <option value="1">Подрядчик обязан выдавать Заказчику чек в сроки, установленные законодательством.</option>
+            </select>
+        </div>
+
+        <!-- 5. Условия работы -->
+        <div class="clause-label">Условия работы</div>
+        <div class="clause-content">
+            <select class="option-select" data-question="4" id="q4">
+                <option value="">—</option>
+                <option value="0">Подрядчик выполняет работы в период с 9-00 до 18-00. Заказчик обеспечивает Подрядчика запчастями, необходимыми для ремонта.</option>
+                <option value="1">Материалы, необходимые для выполнения работ, предоставляет Подрядчик. Подрядчик самостоятельно определяет способы выполнения работ.</option>
+            </select>
+        </div>
+
+        <!-- 6. Акт и НПД (объединено) -->
+        <div class="clause-label">Акт и НПД</div>
+        <div class="clause-content">
+            <select class="option-select" data-question="5" id="q5">
+                <option value="">—</option>
+                <option value="0">Включить в договор обязанность самозанятого подписать акт. В актах перечислить конкретные выполненные услуги и работы. Указать, что исполнитель платит НПД по доходам, которые получает в рамках договора. Включить обязанность сообщить компании, если утратит право на НПД.</option>
+                <option value="1">Только акт приёмки-сдачи выполненных работ.</option>
+            </select>
         </div>
     </div>
 
-    <script>
-        (function() {
-            // Правильные ответы (значения option)
-            const correctMap = {
-                q1: 'B',   // предмет: конкретный перечень (5 принтеров + приложение)
-                q2: 'A',   // 15 тыс. (разовая сумма, не ежемесячный оклад)
-                q3: 'B',   // оплата после акта
-                q4: 'A',   // чек не позднее следующего дня
-                q5: 'B',   // материалы и способы – подрядчик, без режима работы
-                q6: 'A',   // разовая работа или неодинаковый объём
-                q7: 'A',   // акт с конкретными работами
-                q8: 'A'    // НПД + обязанность сообщить об утрате права
-            };
+    <div class="actions">
+        <div id="resultMessage" class="result-message">выберите все варианты</div>
+        <div>
+            <button class="btn-reset" id="resetBtn">сбросить</button>
+            <button class="btn-check" id="checkBtn">Проверить</button>
+        </div>
+    </div>
+</div>
 
-            const selectors = {
-                q1: document.getElementById('sel1'),
-                q2: document.getElementById('sel2'),
-                q3: document.getElementById('sel3'),
-                q4: document.getElementById('sel4'),
-                q5: document.getElementById('sel5'),
-                q6: document.getElementById('sel6'),
-                q7: document.getElementById('sel7'),
-                q8: document.getElementById('sel8')
-            };
+<script>
+    (function() {
+        // Правильные ответы: для каждого вопроса индекс правильного варианта (0 или 1)
+        const correctAnswers = [1, 0, 1, 0, 1, 0];
+        const selects = document.querySelectorAll('.option-select');
+        const checkBtn = document.getElementById('checkBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const resultMsg = document.getElementById('resultMessage');
 
-            const checkBtn = document.getElementById('checkBtn');
-            const scoreDisplay = document.getElementById('scoreDisplay');
-            const messageDisplay = document.getElementById('messageDisplay');
+        function resetAll() {
+            selects.forEach(sel => {
+                sel.value = '';
+                sel.classList.remove('correct', 'incorrect');
+                sel.disabled = false;
+            });
+            resultMsg.textContent = 'выберите все варианты';
+            resultMsg.className = 'result-message';
+        }
 
-            // вспомогательная функция для сброса стилей
-            function resetStyles() {
-                for (let key in selectors) {
-                    const sel = selectors[key];
-                    sel.classList.remove('correct', 'wrong');
-                }
-            }
+        function checkAll() {
+            selects.forEach(sel => {
+                sel.classList.remove('correct', 'incorrect');
+            });
 
-            // проверка
-            function checkAll() {
-                resetStyles();
-                let correctCount = 0;
-                let allSelected = true;
+            let allSelected = true;
+            let correctCount = 0;
+            const total = selects.length;
 
-                for (let key in correctMap) {
-                    const sel = selectors[key];
-                    const selected = sel.value;
-                    if (selected === '') {
-                        allSelected = false;
-                        continue;
-                    }
-                    const isCorrect = (selected === correctMap[key]);
-                    if (isCorrect) {
-                        sel.classList.add('correct');
-                        correctCount++;
-                    } else {
-                        sel.classList.add('wrong');
-                    }
-                }
-
-                // обновляем счёт
-                scoreDisplay.textContent = `${correctCount} / 8`;
-
-                // сообщение
-                if (!allSelected) {
-                    messageDisplay.innerHTML = '⚠️ Некоторые пункты не выбраны. Выберите все варианты.';
+            selects.forEach((sel, index) => {
+                const val = sel.value;
+                if (val === '') {
+                    allSelected = false;
                     return;
                 }
-
-                if (correctCount === 8) {
-                    messageDisplay.innerHTML = '✅ <span class="green">Отлично!</span> Все формулировки выбраны верно.';
+                const selectedNum = parseInt(val, 10);
+                const isCorrect = (selectedNum === correctAnswers[index]);
+                if (isCorrect) {
+                    sel.classList.add('correct');
+                    correctCount++;
                 } else {
-                    const wrong = 8 - correctCount;
-                    messageDisplay.innerHTML = `❌ <span class="red">${wrong} ошибок</span>. Отметьте красные поля и выберите безопасные варианты.`;
+                    sel.classList.add('incorrect');
                 }
-            }
+                sel.disabled = true;
+            });
 
-            // событие на кнопку
-            checkBtn.addEventListener('click', checkAll);
-
-            // также можно сделать автоматическую проверку, но по заданию — только по кнопке.
-            // дополнительно: при изменении селекта можно убирать подсветку, чтобы не сбивало.
-            for (let key in selectors) {
-                selectors[key].addEventListener('change', function() {
-                    this.classList.remove('correct', 'wrong');
-                    // обновим счёт, но только если все выбраны — по желанию, но оставим только по кнопке
+            if (!allSelected) {
+                resultMsg.textContent = '⚠️ выберите вариант для каждого пункта';
+                resultMsg.className = 'result-message error';
+                selects.forEach(sel => {
+                    if (sel.value !== '') {
+                        sel.disabled = true;
+                    } else {
+                        sel.disabled = false;
+                    }
                 });
+                selects.forEach(sel => {
+                    if (sel.value === '') {
+                        sel.classList.remove('correct', 'incorrect');
+                    }
+                });
+                return;
             }
 
-            // инициализация: сообщение
-            messageDisplay.innerHTML = 'Выберите варианты и нажмите «Проверить»';
-            scoreDisplay.textContent = '0 / 8';
+            if (correctCount === total) {
+                resultMsg.textContent = '✅ Все формулировки безопасны!';
+                resultMsg.className = 'result-message success';
+            } else {
+                resultMsg.textContent = `❌ ${total - correctCount} пунктов требуют корректировки.`;
+                resultMsg.className = 'result-message error';
+            }
+
+            selects.forEach(sel => { sel.disabled = true; });
+        }
+
+        checkBtn.addEventListener('click', checkAll);
+
+        resetBtn.addEventListener('click', function() {
+            resetAll();
+        });
+
+        selects.forEach(sel => {
+            sel.addEventListener('change', function() {
+                if (this.disabled) {
+                    this.disabled = false;
+                    this.classList.remove('correct', 'incorrect');
+                    resultMsg.textContent = 'выберите все варианты';
+                    resultMsg.className = 'result-message';
+                } else {
+                    this.classList.remove('correct', 'incorrect');
+                }
+            });
+        });
+
+        resetAll();
+    })();
+</script>
+</body>
+</html>
         })();
     </script>
 </body>
